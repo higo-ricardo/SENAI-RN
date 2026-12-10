@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ExoApi</name>
+    </assembly>
+    <members>
+        <member name="M:ExoApi.Controllers.AuthController.Login(ExoApi.DTOs.LoginDto)">
+            <summary>
+            Realiza o login e retorna um token JWT.
+            </summary>
+            <param name="login">Credenciais do usuário.</param>
+            <returns>Token JWT para autenticação.</returns>
+            <response code="200">Login realizado com sucesso.</response>
+            <response code="400">Dados de login inválidos.</response>
+            <response code="401">Credenciais incorretas.</response>
+        </member>
+        <member name="M:ExoApi.Controllers.ProjetosController.GetAll">
+            <summary>
+            Lista todos os projetos cadastrados.
+            </summary>
+            <returns>Lista de projetos.</returns>
+            <response code="200">Projetos listados com sucesso.</response>
+        </member>
+        <member name="M:ExoApi.Controllers.ProjetosController.GetById(System.Int32)">
+            <summary>
+            Consulta um projeto pelo ID.
+            </summary>
+            <param name="id">ID do projeto.</param>
+            <returns>Projeto encontrado.</returns>
+            <response code="200">Projeto encontrado com sucesso.</response>
+            <response code="400">ID inválido.</response>
+            <response code="404">Projeto não encontrado.</response>
+        </member>
+        <member name="M:ExoApi.Controllers.ProjetosController.Create(ExoApi.Models.Projeto)">
+            <summary>
+            Cadastra um novo projeto.
+            </summary>
+            <param name="projeto">Dados do projeto.</param>
+            <returns>Projeto cadastrado.</returns>
+            <response code="201">Projeto cadastrado com sucesso.</response>
+            <response code="400">Dados inválidos.</response>
+            <response code="401">Usuário não autenticado.</response>
+        </member>
+        <member name="M:ExoApi.Controllers.ProjetosController.Update(System.Int32,ExoApi.Models.Projeto)">
+            <summary>
+            Atualiza um projeto existente.
+            </summary>
+            <param name="id">ID do projeto.</param>
+            <param name="projeto">Dados atualizados do projeto.</param>
+            <returns>Projeto atualizado.</returns>
+            <response code="200">Projeto atualizado com sucesso.</response>
+            <response code="400">Dados inválidos.</response>
+            <response code="401">Usuário não autenticado.</response>
+            <response code="404">Projeto não encontrado.</response>
+        </member>
+        <member name="M:ExoApi.Controllers.ProjetosController.Delete(System.Int32)">
+            <summary>
+            Exclui um projeto pelo ID. Operação restrita ao perfil Administrador.
+            </summary>
+            <param name="id">ID do projeto.</param>
+            <returns>Confirmação da exclusão.</returns>
+            <response code="200">Projeto excluído com sucesso.</response>
+            <response code="400">ID inválido.</response>
+            <response code="401">Usuário não autenticado.</response>
+            <response code="403">Usuário sem permissão para excluir.</response>
+            <response code="404">Projeto não encontrado.</response>
+        </member>
+    </members>
+</doc>
