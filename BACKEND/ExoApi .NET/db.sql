@@ -1,41 +1,50 @@
-CREATE DATABASE Chapter
+-- Script de criação do banco de dados real (SQL Server)
+-- Requisito 1: configurar ambiente de desenvolvimento e banco de dados
+
+IF DB_ID('ExoApiDb') IS NULL
+BEGIN
+    CREATE DATABASE ExoApiDb;
+END;
 GO
 
-USE Chapter
+USE ExoApiDb;
 GO
 
-CREATE TABLE Livros (
-    Id INT PRIMARY KEY IDENTITY,
-    Titulo VARCHAR(150) NOT NULL,
-    QuantidadePaginas INT,
-    Disponivel BIT
-)
+IF OBJECT_ID('dbo.Projetos', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Projetos (
+        Id          INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+        Nome        NVARCHAR(100)     NOT NULL,
+        Descricao   NVARCHAR(500)     NULL,
+        DataInicio  DATETIME2         NOT NULL,
+        DataFim     DATETIME2         NOT NULL,
+        Ativo       BIT               NOT NULL DEFAULT 1
+    );
+END;
 GO
 
-INSERT INTO Livros (Titulo, QuantidadePaginas, Disponivel) 
-VALUES ('Titulo A', 120, 1)
+IF OBJECT_ID('dbo.Usuarios', 'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Usuarios (
+        Id      INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+        Email   NVARCHAR(150)     NOT NULL UNIQUE,
+        Senha   NVARCHAR(100)     NOT NULL,
+        Perfil  NVARCHAR(50)      NOT NULL
+    );
+END;
 GO
 
-INSERT INTO Livros (Titulo, QuantidadePaginas, Disponivel) 
-VALUES ('Titulo B', 220, 0)
+IF NOT EXISTS (SELECT 1 FROM dbo.Usuarios WHERE Email = 'admin@exoapi.com')
+BEGIN
+    INSERT INTO dbo.Usuarios (Email, Senha, Perfil)
+    VALUES ('admin@exoapi.com', 'admin123', 'Administrador');
+END;
 GO
 
--- UPDATE Livros SET Titulo = 'Titulo A1' Where Id = 1;
-
- -- DELETE FROM Livros WHERE Id = 1;
-
-SELECT Id, Titulo, QuantidadePaginas, Disponivel FROM Livros
-GO
-
-CREATE TABLE Usuarios (
-    Id INT PRIMARY KEY IDENTITY,
-    Email VARCHAR(255) NOT NULL UNIQUE,
-    Senha VARCHAR(120) NOT NULL
-)
-GO
-
-INSERT INTO Usuarios VALUES ('email@sp.br', '1234')
-GO
-
-SELECT * FROM Usuarios WHERE email = 'email@sp.br' AND senha = '1234'
+IF NOT EXISTS (SELECT 1 FROM dbo.Projetos)
+BEGIN
+    INSERT INTO dbo.Projetos (Nome, Descricao, DataInicio, DataFim, Ativo)
+    VALUES
+        ('Projeto Exemplo', 'Projeto inicial cadastrado pelo script.', SYSDATETIME(), DATEADD(DAY, 30, SYSDATETIME()), 1);
+END;
 GO

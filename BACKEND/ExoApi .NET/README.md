@@ -4,7 +4,7 @@ API REST para gerenciamento de projetos (CRUD) com autenticação JWT, autoriza�
 
 ## Requisitos atendidos
 - Ambiente .NET 8 configurado.
-- Banco de dados real SQL Server via script `../bd.sql`.
+- Banco de dados real SQL Server via script `db.sql` (na pasta do projeto).
 - CRUD de projetos com `GET`, `POST`, `PUT` e `DELETE`.
 - Respostas padronizadas para sucesso e erros comuns (400, 401, 403, 404, 409, 500).
 - Tratamento global de exceções com middleware.
@@ -13,7 +13,7 @@ API REST para gerenciamento de projetos (CRUD) com autenticação JWT, autoriza�
 
 ## Configuração do banco (real)
 1. Abra o SQL Server Management Studio (ou ferramenta equivalente).
-2. Execute o script `BACKEND/bd.sql`.
+2. Execute o script `db.sql` (dentro da pasta `BACKEND/ExoApi .NET`).
 3. Confira a connection string em `appsettings.json` (`ConnectionStrings:DefaultConnection`).
 
 Connection string padrão:
