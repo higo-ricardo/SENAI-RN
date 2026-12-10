@@ -1,0 +1,1 @@
+using Microsoft.EntityFrameworkCore; using ExoApi.Models; namespace ExoApi.Data; public class AppDbContext:DbContext{public AppDbContext(DbContextOptions<AppDbContext> o):base(o){} public DbSet<Projeto> Projetos=>Set<Projeto>();}

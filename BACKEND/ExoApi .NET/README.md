@@ -1,0 +1,1 @@
+ExoApi .NET 8 compilavel com CRUD, JWT, Swagger e EF InMemory.

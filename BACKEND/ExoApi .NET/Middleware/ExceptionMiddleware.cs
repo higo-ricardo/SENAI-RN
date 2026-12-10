@@ -1,0 +1,1 @@
+namespace ExoApi.Middleware; public class ExceptionMiddleware{private readonly RequestDelegate n; public ExceptionMiddleware(RequestDelegate x){n=x;} public async Task InvokeAsync(HttpContext c){try{await n(c);}catch(Exception e){c.Response.StatusCode=500; await c.Response.WriteAsJsonAsync(new{erro=e.Message});}}}
